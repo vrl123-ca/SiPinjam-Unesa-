@@ -1,0 +1,33 @@
+{
+  "name": "SiPinjam Unesa — Sistem Peminjaman Ruang & Inventaris",
+  "short_name": "SiPinjam Unesa",
+  "description": "Aplikasi resmi peminjaman ruangan kelas dan barang inventaris Kampus Unesa secara cepat, transparan, dan terintegrasi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0B1F3A",
+  "background_color": "#F8FAFC",
+  "lang": "id-ID",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
