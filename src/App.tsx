@@ -182,7 +182,7 @@ export function App() {
   };
  const safeRooms = Array.isArray(rooms) ? rooms : [];
   const safeInventory = Array.isArray(inventory) ? inventory : [];
-  const floors = ['Semua', ...Array.from(new Set(safeRooms.map((r) => r.floor).filter(Boolean))];
+  const floors = ['Semua', ...Array.from(new Set(safeRooms.map((r) => r.floor).filter(Boolean)))];
   const filteredRooms = safeRooms.filter((r) => {
     const matchFloor = floorFilter === 'Semua' || r.floor === floorFilter;
     const matchText =
