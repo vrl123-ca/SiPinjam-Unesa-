@@ -779,9 +779,9 @@ export const BookingForm: React.FC<BookingFormProps> = ({
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
           <div className="text-xs text-slate-600">
             Ringkasan:{' '}
-            <strong className="text-[#0B1F3A]">{selectedRoomIds.length} ruangan</strong> &amp;{' '}
+            <strong className="text-[#0B1F3A]">{Array.isArray(selectedRoomIds) ? selectedRoomIds.length : 0} ruangan</strong>
             <strong className="text-[#0B1F3A]">
-              {chosenItemsList.reduce((sum, i) => sum + i.quantity, 0)} unit alat
+              {(Array.isArray(chosenItemsList) ? chosenItemsList : []).reduce((sum, i) => sum + (i?.quantity || 0), 0)} unit alat
             </strong>{' '}
             dipilih.
           </div>
