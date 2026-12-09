@@ -199,7 +199,7 @@ export function App() {
       it.category.toLowerCase().includes(itemSearch.trim().toLowerCase())
   );
 
-  const availableRoomsCount = rooms.filter((r) => r.isAvailableForRange).length;
+  const availableRoomsCount = safeRooms.filter((r) => r.isAvailableForRange).length;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F8FB]">
