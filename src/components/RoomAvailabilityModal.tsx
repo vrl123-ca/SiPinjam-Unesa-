@@ -225,7 +225,7 @@ export const RoomAvailabilityModal: React.FC<RoomAvailabilityModalProps> = ({
               <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
                 {error}
               </div>
-            ) : slots.length === 0 ? (
+            ) : !Array.isArray(slots) || slots.length === 0 ? (
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 text-center">
                 <p className="text-sm font-semibold text-emerald-900">
                   Ruangan {room.code} sepenuhnya kosong{' '}
@@ -237,7 +237,7 @@ export const RoomAvailabilityModal: React.FC<RoomAvailabilityModalProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {slots.map((slot, idx) => (
+                {(Array.isArray(slots) ? slots : []).map((slot, idx) => (
                   <div
                     key={`${slot.referenceCode}-${idx}`}
                     className={`flex flex-col justify-between gap-2 rounded-xl border p-3.5 sm:flex-row sm:items-center ${
