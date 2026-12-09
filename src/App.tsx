@@ -199,7 +199,7 @@ export function App() {
       it.category.toLowerCase().includes(itemSearch.trim().toLowerCase())
   );
 
-  const availableRoomsCount = safeRooms.filter((r) => r.isAvailableForRange).length;
+  const availableRoomsCount = (Array.isArray(safeRooms) ? safeRooms : []).filter((r) => r?.isAvailableForRange).length;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F8FB]">
@@ -233,9 +233,9 @@ export function App() {
               <>
                 <HeroCover
                   settings={settings}
-                  totalRooms={rooms.length}
-                  availableRoomsCount={availableRoomsCount}
-                  totalItemsCount={inventory.length}
+                  totalRooms={Array.isArray(rooms) ? rooms.length : 0}
+                  availableRoomsCount={typeof availableRoomsCount === 'number' ? availableRoomsCount : 0}
+                  totalItemsCount={Array.isArray(inventory) ? inventory.length : 0}
                   onGoToBooking={() => setBorrowerTab('booking')}
                   onGoToAvailability={() => {
                     document
@@ -302,7 +302,7 @@ export function App() {
                     <div>
                       <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#0B1F3A]">
                         <Building2 className="h-5 w-5 text-[#D4AF37]" />
-                        <span>Daftar Ruangan Kampus ({filteredRooms.length})</span>
+                        <span>Daftar Ruangan Kampus ({Array.isArray(filteredRooms) ? filteredRooms.length : 0})</span>
                       </h2>
                       <p className="text-xs text-slate-600">
                         Klik &ldquo;Lihat Jadwal &amp; Jam Kosong&rdquo; untuk melihat hari,
@@ -340,7 +340,7 @@ export function App() {
                     </div>
                   </div>
 
-                  {loadingPublic && rooms.length === 0 ? (
+                  {loadingPublic && (!Array.isArray(rooms) || rooms.length === 0) ? (
                     <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
                       Memuat daftar ruangan...
                     </div>
@@ -392,8 +392,8 @@ export function App() {
 
                               {/* Locked Slots Preview on Selected Date */}
                               <div className="mt-3 space-y-1">
-                                {room.lockedSlots.length > 0 ? (
-                                  room.lockedSlots.slice(0, 2).map((s, idx) => (
+                                {Array.isArray(room?.lockedSlots) && room.lockedSlots.length > 0 ? (
+                                  {(Array.isArray(room?.lockedSlots) ? room.lockedSlots : []).slice(0, 2).map((s, idx) => (
                                     <div
                                       key={idx}
                                       className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-900"
@@ -409,7 +409,7 @@ export function App() {
                                     Kosong sepanjang {formatIndonesianDate(startDatetime)}
                                   </div>
                                 )}
-                                {room.lockedSlots.length > 2 && (
+                                {Array.isArray(room?.lockedSlots) && room.lockedSlots.length > 0 ? (
                                   <div className="text-[11px] font-semibold text-rose-700">
                                     +{room.lockedSlots.length - 2} slot terkunci lainnya
                                   </div>
