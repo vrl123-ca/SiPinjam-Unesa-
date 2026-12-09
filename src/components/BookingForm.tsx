@@ -164,11 +164,11 @@ export const BookingForm: React.FC<BookingFormProps> = ({
       setErrorMsg('Tanggal & jam pengembalian harus lebih akhir daripada waktu mulai pinjam.');
       return;
     }
-    if (selectedRoomIds.length === 0 && chosenItemsList.length === 0) {
+    if ((!Array.isArray(selectedRoomIds) || selectedRoomIds.length === 0) && (!Array.isArray(chosenItemsList) || chosenItemsList.length === 0)) {
       setErrorMsg('Pilih minimal satu ruangan atau satu barang inventaris yang ingin dipinjam.');
       return;
     }
-    if (chosenItemsList.length > 0 && !usageLocation.trim()) {
+    if (Array.isArray(chosenItemsList) && chosenItemsList.length > 0 && !usegeLocation.trim()) {
       setErrorMsg('Lokasi pemakaian alat wajib diisi jika meminjam barang inventaris.');
       return;
     }
@@ -228,7 +228,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
   const filteredInventory = inventory.filter((it) =>
     it.name.toLowerCase().includes(itemSearch.trim().toLowerCase()) ||
     it.category.toLowerCase().includes(itemSearch.trim().toLowerCase())
-  );
+  ); 
 
   if (createdBooking) {
     return (
@@ -267,13 +267,13 @@ export const BookingForm: React.FC<BookingFormProps> = ({
               <span className="font-semibold">Jadwal:</span>{' '}
               {formatRangeDisplay(createdBooking.startDatetime, createdBooking.endDatetime)}
             </div>
-            {createdBooking.rooms.length > 0 && (
+            {Array.isArray(createdBooking.rooms) && createdBooking.rooms.length > 0 && (
               <div>
                 <span className="font-semibold">Ruangan:</span>{' '}
                 {createdBooking.rooms.map((r) => r.code).join(', ')}
               </div>
             )}
-            {createdBooking.items.length > 0 && (
+            {Array.isArray(createdBooking.items) && createdBooking.items.length > 0 && (
               <div>
                 <span className="font-semibold">Inventaris:</span>{' '}
                 {createdBooking.items.map((i) => `${i.name} (${i.quantity} ${i.unit})`).join(', ')}
@@ -493,12 +493,12 @@ export const BookingForm: React.FC<BookingFormProps> = ({
               <span>3. Pilih Ruangan / Kelas (Opsional jika hanya pinjam alat)</span>
             </h3>
             <span className="text-xs font-medium text-slate-600">
-              Dipilih: <strong className="text-[#0B1F3A]">{selectedRoomIds.length}</strong> ruang
+             Dipilih: <strong className="text-[#0B1F3A]">{Array.isArray(selectedRoomIds) ? selectedRoomIds.length : 0}</strong> ruang
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {rooms.map((room) => {
+           {(Array.isArray(rooms) ? rooms : []).map((room) => {
               const selected = selectedRoomIds.includes(room.id);
               const blocked = !room.isAvailableForRange;
               return (
@@ -637,12 +637,12 @@ export const BookingForm: React.FC<BookingFormProps> = ({
               <MapPin className="h-4 w-4 text-[#D4AF37]" />
               <span>
                 Lokasi Pemakaian Alat{' '}
-                {chosenItemsList.length > 0 ? '(Wajib diisi karena meminjam alat) *' : '(Opsional)'}
+                {Array.isArray(chosenItemsList) && chosenItemsList.length > 0 ? ' (Wajib diisi karena meminjam alat) *' : ' (Opsional)'}
               </span>
             </label>
             <input
               type="text"
-              required={chosenItemsList.length > 0}
+              required={Array.isArray(chosenItemsList) && chosenItemsList.length > 0}
               placeholder="Contoh: Ruang MG1.02.06 / Lapangan Kampus Unesa Magetan / Aula Lt. 4"
               value={usageLocation}
               onChange={(e) => setUsageLocation(e.target.value)}
