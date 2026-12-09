@@ -180,21 +180,22 @@ export function App() {
     }));
     setBorrowerTab('booking');
   };
-
-  const floors = ['Semua', ...Array.from(new Set(rooms.map((r) => r.floor)))];
-  const filteredRooms = rooms.filter((r) => {
+ const safeRooms = Array.isArray(rooms) ? rooms : [];
+  const safeInventory = Array.isArray(inventory) ? inventory : [];
+  const floors = ['Semua', ...Array.from(new Set(safeRooms.map((r) => r.floor).filter(Boolean))];
+  const filteredRooms = safeRooms.filter((r) => {
     const matchFloor = floorFilter === 'Semua' || r.floor === floorFilter;
     const matchText =
       !roomSearch.trim() ||
-      r.code.toLowerCase().includes(roomSearch.trim().toLowerCase()) ||
-      r.name.toLowerCase().includes(roomSearch.trim().toLowerCase());
+      (r.code ?? '').toLowerCase().includes(roomSearch.trim().toLowerCase()) ||
+      (r.name ?? '').toLowerCase().includes(roomSearch.trim().toLowerCase());
     return matchFloor && matchText;
   });
 
-  const filteredInventory = inventory.filter(
+  const filteredInventory = safeInventory.filter(
     (it) =>
       !itemSearch.trim() ||
-      it.name.toLowerCase().includes(itemSearch.trim().toLowerCase()) ||
+      it.name.toLowerCase().includes(itemSearch.trim().toLowerCase()) || 
       it.category.toLowerCase().includes(itemSearch.trim().toLowerCase())
   );
 
