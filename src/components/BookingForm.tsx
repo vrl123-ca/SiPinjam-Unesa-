@@ -91,7 +91,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
       setAvailabilityCheck(null);
       return;
     }
-    if (selectedRoomIds.length === 0 && chosenItemsList.length === 0) {
+    if ((!Array.isArray(selectedRoomIds) || selectedRoomIds.length === 0) && (!Array.isArray(chosenItemsList) || chosenItemsList.length === 0)) {
       setAvailabilityCheck(null);
       return;
     }
