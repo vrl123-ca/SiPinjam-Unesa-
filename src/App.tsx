@@ -393,7 +393,7 @@ export function App() {
                               {/* Locked Slots Preview on Selected Date */}
                               <div className="mt-3 space-y-1">
                                 {Array.isArray(room?.lockedSlots) && room.lockedSlots.length > 0 ? (
-                                  {Array.isArray (room?.lockedSlots) ? room.lockedSlots : []).slice(0, 2).map((s, idx) => ( ```[span_2](start_span)[span_2](end_span)
+                                  {(Array.isArray(room?.lockedSlots) ? room.lockedSlots.slice(0, 2) : []).map((s, idx) => (
                                       <div
                                       key={idx}
                                       className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-900"
