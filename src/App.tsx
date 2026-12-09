@@ -408,13 +408,13 @@ export function App() {
                                   <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1 text-[11px] font-medium text-emerald-800">
                                     Kosong sepanjang {formatIndonesianDate(startDatetime)}
                                   </div>
+                            )}
+                              </div>
                             {Array.isArray(romm?.lockedSlots) && room.lokedSlots.length > 2 && (
                             <div className="text-[11px] font-semibold text-rose-700">
                               +{room.lockedSlots.length - 2} slot terkunci lainnya
                             </div>
                           )}
-                        </>
-                      )}
                               </div>
                             </div>
 
