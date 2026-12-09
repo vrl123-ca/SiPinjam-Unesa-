@@ -393,30 +393,30 @@ export function App() {
                               {/* Locked Slots Preview on Selected Date */}
                               <div className="mt-3 space-y-1">
                                 {Array.isArray(room?.lockedSlots) && room.lockedSlots.length > 0 ? (
+                            <div classNme="mt-3 space-y-1">
                                   room.lockedSlots.slice(0, 2).map((s, idx) => (
                                       <div
                                       key={idx}
                                       className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-900"
                                     >
                                       <Clock className="mr-1 inline h-3 w-3" />
-                                      {s.startDatetime.slice(11, 16).replace(':', '.')} –{' '}
-                                      {s.endDatetime.slice(11, 16).replace(':', '.')} WIB •{' '}
-                                      <span className="font-semibold">{s.status}</span>
-                                    </div>
-                                  ))
+                                      {s.startDateTime.slice(11, 16).replace(":", ".")} –{" "}
+                                      {s.endDateTime.slice(11, 16).replace(":", ".")} WIB ({s.status}) 
+                                      </div>
+                                  ))}
+                              {Array.isArray(room?.lockedSlots) && room.lokedSlots.length > 2 && (
+                            <div className="text-[11px] font-semibold text-rose-700">
+                              +{room.lockedSlots.length - 2} slot terkunci lainnya
+                            </div>
+                              )}
+                            </div>
                                 ) : (
-                                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1 text-[11px] font-medium text-emerald-800">
+                                  <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1 text-[11px] font-medium text-emerald-800">
                                     Kosong sepanjang {formatIndonesianDate(startDatetime)}
                                   </div>
                             )}
                               </div>
-                            {Array.isArray(romm?.lockedSlots) && room.lokedSlots.length > 2 && (
-                            <div className="text-[11px] font-semibold text-rose-700">
-                              +{room.lockedSlots.length - 2} slot terkunci lainnya
-                            </div>
-                          )}
-                              </div>
-                            </div>
+                            
 
                             <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3">
                               <button
