@@ -44,7 +44,7 @@ export const TrackingSection: React.FC<TrackingSectionProps> = ({ myBookingCodes
       let url = '/api/bookings/track';
       if (searchQuery.trim()) {
         url += `?q=${encodeURIComponent(searchQuery.trim())}`;
-      } else if (myBookingCodes.length > 0) {
+      } else if (Array.isArray(myBookingCodes) && myBookingCodes.length > 0) {
         url += `?codes=${encodeURIComponent(myBookingCodes.join(','))}`;
       }
       const res = await apiRequest<{ bookings: Booking[] }>(url);
@@ -129,7 +129,7 @@ export const TrackingSection: React.FC<TrackingSectionProps> = ({ myBookingCodes
           </form>
         </div>
 
-        {myBookingCodes.length > 0 && !query && (
+        {Array.isArray(myBookingCodes) && myBookingCodes.length > 0 && query && (
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-600">
             <span className="font-semibold">Pengajuan di perangkat ini:</span>
             {myBookingCodes.map((code) => (
@@ -165,7 +165,7 @@ export const TrackingSection: React.FC<TrackingSectionProps> = ({ myBookingCodes
         <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           Memuat data pengajuan...
         </div>
-      ) : bookings.length === 0 ? (
+      ) : !Array.isArray(bookings) || bookings.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
           <p className="text-sm font-semibold text-slate-700">
             Belum ada data pengajuan yang ditemukan.
